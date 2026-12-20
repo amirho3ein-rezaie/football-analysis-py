@@ -76,7 +76,10 @@ def league_goal_comparison_seasons(show: bool = True) -> DataFrame:
     result = league_goal_comparison()
 
     if show:
-        print("\n" + "=== Leagues goal informations in the all of seasons ===", end="")
+        print(
+            "\n" + "=== Leagues goal informations in the all leagues of seasons ===",
+            end="",
+        )
         dataframe_as_table(dataframe=DataFrame(result))
 
     return result
@@ -89,7 +92,8 @@ def league_goal_comparison_season(season: int, show: bool = True) -> DataFrame:
 
     if show:
         print(
-            "\n" + f"=== Leagues goal informations in the all of {season} ===", end=""
+            "\n" + f"=== Leagues goal informations in the all leagues of {season} ===",
+            end="",
         )
         dataframe_as_table(dataframe=DataFrame(result))
 
