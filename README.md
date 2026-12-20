@@ -38,16 +38,6 @@ manipulation, descriptive statistics, and Python programming**.
   </thead>
   <tbody>
     <tr>
-      <td><strong>Dataset Loading</strong></td>
-      <td>Load football match data from CSV, JSON, or Excel files.</td>
-      <td align="center">✅ Available</td>
-    </tr>
-    <tr>
-      <td><strong>Dataset Preparation</strong></td>
-      <td>Rename columns, remove unnecessary fields, and save a prepared dataset.</td>
-      <td align="center">✅ Available</td>
-    </tr>
-    <tr>
       <td><strong>League Analysis</strong></td>
       <td>Explore league-level results and compare goal statistics.</td>
       <td align="center">✅ Available</td>
