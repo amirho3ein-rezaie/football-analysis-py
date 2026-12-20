@@ -102,7 +102,7 @@ def performance_compare(season: int, show: bool = True) -> DataFrame:
                 "season": season,
                 "wins": info["wins"],
                 "draws": info["draws"],
-                "losses": info["loses"],
+                "losses": info["losses"],
                 "win_rate": round(info["wins"] / info["matches"] * 100, 2),
                 "matches": info["matches"],
                 "clean_sheets": int(clean_sheet_condition.sum()),
@@ -110,6 +110,8 @@ def performance_compare(season: int, show: bool = True) -> DataFrame:
         )
     result = DataFrame(temp_result)
 
-    dataframe_as_table(result)
+    if show:
+        print("\n" + "=== Compare the performance of team(s) ===", end="")
+        dataframe_as_table(result)
 
     return result
