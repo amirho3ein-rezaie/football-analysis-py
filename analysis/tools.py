@@ -1,3 +1,4 @@
+from pandas import DataFrame
 from data.data import data
 from tools.func import select_type_option, SelectionType, splitter, ask_yes_no
 
@@ -137,3 +138,25 @@ def teams_league(league: str, season: int) -> list:
     )
 
     return teams
+
+
+def predata_prediction(dataset: DataFrame) -> DataFrame:
+    "Prepare the dataframe for preditions analysis."
+
+    # Home-WP,Draw-P,Away-WP
+
+    # change the type of the columns for predition
+    dataset = dataset.astype(
+        {
+            "Home-WP": "float",
+            "Draw-P": "float",
+            "Away-WP": "float",
+        }
+    )
+
+    # drop the rows that do not have predition columns
+    dataset = dataset[
+        (dataset["Home-WP"] > 0) & (dataset["Draw-P"] > 0) & (dataset["Away-WP"] > 0)
+    ]
+
+    return dataset
