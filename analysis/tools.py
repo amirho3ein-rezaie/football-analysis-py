@@ -143,20 +143,20 @@ def teams_league(league: str, season: int) -> list:
 def prepare_data_prediction(dataset: DataFrame) -> DataFrame:
     "Prepare the dataframe for preditions analysis."
 
-    # Home-WP,Draw-P,Away-WP
+    columns = ["Home-WP", "Draw-P", "Away-WP"]
+    condition = True
 
-    # change the type of the columns for predition
-    dataset = dataset.astype(
-        {
-            "Home-WP": "float",
-            "Draw-P": "float",
-            "Away-WP": "float",
-        }
-    )
+    for column in columns:
+        # replace the comma with dot for prepare the column to change to the fload dtype
+        dataset[column] = dataset[column].str.replace(",", ".")
+
+        # change the type of the columns for predition
+        dataset = dataset.astype({f"{column}": "float"})
+
+        # make the condition for drop the extra and useless matches
+        condition = condition & (dataset[column] > 0)
 
     # drop the rows that do not have predition columns
-    dataset = dataset[
-        (dataset["Home-WP"] > 0) & (dataset["Draw-P"] > 0) & (dataset["Away-WP"] > 0)
-    ]
+    dataset = dataset[condition]
 
     return dataset
