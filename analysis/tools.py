@@ -140,7 +140,7 @@ def teams_league(league: str, season: int) -> list:
     return teams
 
 
-def predata_prediction(dataset: DataFrame) -> DataFrame:
+def prepare_data_prediction(dataset: DataFrame) -> DataFrame:
     "Prepare the dataframe for preditions analysis."
 
     # Home-WP,Draw-P,Away-WP
