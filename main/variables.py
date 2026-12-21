@@ -1,5 +1,5 @@
-from analysis import goal, leagues, standings, teams, home_away, seasons
 from analysis.tools import select_league, select_season, select_res_match
+from analysis import goal, leagues, standings, teams, home_away, seasons, predictions
 
 # varialbes
 DEBUG = True
@@ -102,7 +102,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
     ],
     # 7. Predictions
     [
-        "Favorite Prediction Accuracy",
+        lambda: predictions.favourite_accuracy(select_season(), select_league()),
         "Draw Prediction Accuracy",
         "Match Outcome Prediction Accuracy",
     ],
