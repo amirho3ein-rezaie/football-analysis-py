@@ -1,7 +1,7 @@
 from data.data import data
 from pandas import DataFrame
-from .tools import prepare_data_prediction
-from .tools import select_team
+from .tools import prepare_data_prediction, select_team
+from tools.func import dataframe_as_table
 
 
 def favourite_accuracy(season: int, league: str, show: bool = True) -> DataFrame:
@@ -14,9 +14,25 @@ def favourite_accuracy(season: int, league: str, show: bool = True) -> DataFrame
 
     # filter the data for find the matches
     condition = (
-        (dataframe["Home-Team"] in teams) | (dataframe["Away-Team"] in teams)
-    ) & (dataframe["Season"] == season)
+        ((dataframe["Home-Team"].isin(teams)) & (dataframe["Away-Team"].isin(teams)))
+        & (dataframe["Season"] == season)
+        & (dataframe["League"] == league)
+    )
 
     dataframe = dataframe[condition]
+    dataframe = dataframe[
+        ["Home-Team", "Away-Team", "Home-WP", "Draw-P", "Away-WP", "Winner"]
+    ]
 
-    print(dataframe)
+    # add targets to the dataframe
+    dataframe["Favourite"] = dataframe[["Home-WP", "Away-WP", "Draw-P"]].idxmin(axis=1)
+
+    if show:
+        print(
+            "\n"
+            + f"=== Favorite Prediction Accuracy: {teams[0]} vs {teams[1]} ({season} Season) ===",
+            end="",
+        )
+        dataframe_as_table(dataframe=dataframe)
+
+    return dataframe
