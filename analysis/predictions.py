@@ -75,7 +75,9 @@ def result_prediction_accuracy(
     result = DataFrame(temp_result)
 
     if show:
-        print()
+        print(
+            "\n" + "=== The prediction accuracy of the all of predictions ===", end=""
+        )
         dataframe_as_table(dataframe=result)
 
     return result
