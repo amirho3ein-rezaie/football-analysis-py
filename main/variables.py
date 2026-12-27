@@ -54,7 +54,7 @@ SUB_ANALYSIS = [
     # 7. Predictions
     [
         "Favorite Prediction Accuracy",  # Measures how often the team with the lowest pre-match odds wins.
-        "Draw Prediction Accuracy",  # Measures how often matches predicted as draws actually end in a draw.
+        "Draw,Home and Away Prediction Accuracy",  # Measures how often matches predicted as draws home win or away win actually end in.
         "Match Outcome Prediction Accuracy",  # Measures the overall accuracy of predicting home wins, draws, and away wins.
     ],
     # 8. First half
@@ -103,7 +103,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
     # 7. Predictions
     [
         lambda: predictions.favourite_accuracy(select_season(), select_league()),
-        "Draw Prediction Accuracy",
+        lambda: predictions.result_prediction_accuracy(select_season(), select_league()),
         "Match Outcome Prediction Accuracy",
     ],
     # 8. First half
