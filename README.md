@@ -65,7 +65,7 @@ manipulation, descriptive statistics, and Python programming**.
     <tr>
       <td><strong>Predictions Analysis</strong></td>
       <td>Analyze the accuracy of match outcome predictions.</td>
-      <td align="center">🚧 Planned</td>
+      <td align="center">✅ Available</td>
     </tr>
     <tr>
       <td><strong>First-Half Analysis</strong></td>
@@ -221,6 +221,27 @@ the terminal menu.
     <tr>
       <td>Team Ranking Changes Across Seasons</td>
       <td>Tracks how a team's league position changes across seasons.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>7. Prediction Comparison</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Analysis</th>
+      <th align="left">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Favorite Prediction Accuracy</td>
+      <td>Measures how often the outcome with the lowest pre-match odds is correct.</td>
+    </tr>
+    <tr>
+      <td>Draw, Home and Away Prediction Accuracy</td>
+      <td>Measures the accuracy of draw, home-win, and away-win predictions.</td>
     </tr>
   </tbody>
 </table>
