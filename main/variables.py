@@ -1,5 +1,5 @@
 from analysis.tools import select_league, select_season, select_res_match
-from analysis import goal, leagues, standings, teams, home_away, seasons, predictions
+from analysis import first_half, goal, leagues, standings, teams, home_away, seasons, predictions
 
 # varialbes
 DEBUG = True
@@ -106,7 +106,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
     ],
     # 8. First half
     [
-        "First Half Results",
+        lambda: first_half.first_half_results(select_season(), select_league()),
         "First Half Goal Distribution",
         "First Half Team Performance",
         "First Half vs Full Time Results",
