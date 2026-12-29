@@ -33,3 +33,36 @@ def first_half_results(season: int, league: str, show: bool = True) -> DataFrame
         dataframe_as_table(dataframe=result)
 
     return result
+
+
+def first_half_goal_frequency(season: int, league: str, show: bool = True) -> DataFrame:
+    "Analyzes the frequency distribution of goals scored in the first half."
+
+    dataframe = data.get_data()
+
+    # filter the data to get the matches in the league and season
+    dataframe = dataframe[
+        (dataframe["League"] == league) & (dataframe["Season"] == season)
+    ]
+
+    # start the anlysis the dataframe to make the frequency table of goals
+
+    # # group by the dataframe and add the main frequency column
+    result = dataframe.groupby("FH-Goals").aggregate(frequency=("FH-Goals", "count"))
+
+    # # add some other columns to the frequency table
+    result["cumulative_frequency"] = result["frequency"].cumsum().astype("Int16")
+    result["relative_frequency"] = (
+        result["frequency"] / result["frequency"].sum() * 100
+    ).round(2)
+    result["cumulative_relative_frequency"] = result["relative_frequency"].cumsum()
+
+    result.reset_index(inplace=True)  # rest the index for not definnig the grouped by column as index
+
+    # show the result of the analysis
+
+    if show:
+        print("\n" + "=== The frequency table of the goal distribution ===", end="")
+        dataframe_as_table(dataframe=result)
+
+    return result
