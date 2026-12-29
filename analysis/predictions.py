@@ -38,9 +38,7 @@ def favourite_accuracy(season: int, league: str, show: bool = True) -> DataFrame
     return dataframe
 
 
-def result_prediction_accuracy(
-    season: int, league: str, show: bool = True
-) -> DataFrame:
+def prediction_accuracy(season: int, league: str, show: bool = True) -> DataFrame:
     "Measures how often matches of one league in one season predicted as draws home win or away win actually end in."
 
     dataframe = data.get_data()
