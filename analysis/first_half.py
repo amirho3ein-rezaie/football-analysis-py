@@ -1,6 +1,7 @@
 from data.data import data
 from pandas import DataFrame
 from tools.func import dataframe_as_table
+from .tools import select_teams
 
 
 def first_half_results(season: int, league: str, show: bool = True) -> DataFrame:
@@ -57,12 +58,76 @@ def first_half_goal_frequency(season: int, league: str, show: bool = True) -> Da
     ).round(2)
     result["cumulative_relative_frequency"] = result["relative_frequency"].cumsum()
 
-    result.reset_index(inplace=True)  # rest the index for not definnig the grouped by column as index
+    result.reset_index(inplace=True)  # for not definnig the grouped by column as index
 
     # show the result of the analysis
 
     if show:
         print("\n" + "=== The frequency table of the goal distribution ===", end="")
+        dataframe_as_table(dataframe=result)
+
+    return result
+
+
+def first_half_performance_team(season: int, show: bool = True) -> DataFrame:
+    "Evaluates teams' performance based on their first-half results."
+
+    # main data and dataset
+    dataframe = data.get_data()
+    teams = select_teams()
+
+    # filter the dataset for getting the data of the season
+    dataframe = dataframe[dataframe["Season"] == season]
+
+    # start to analysis and getting the data and informations of the first half of teams
+
+    temp_result = []
+    for team_data in teams:
+
+        team_name = str(team_data[0])
+        team_league = str(team_data[1])
+
+        matches = dataframe[
+            (
+                (dataframe["Home-Team"] == team_name)
+                | (dataframe["Away-Team"] == team_name)
+            )
+            & (dataframe["League"] == team_league)
+        ]
+
+        total_matches = len(matches)
+
+        wins = (
+            ((matches["Home-Team"] == team_name) & (matches["HT-Winner"] == "H"))
+            | ((matches["Away-Team"] == team_name) & (matches["HT-Winner"] == "A"))
+        ).sum()
+
+        draws = (matches["HT-Winner"] == "D").sum()
+
+        losses = total_matches - (wins + draws)
+
+        temp_result.append(
+            {
+                "team": team_name,
+                "league": team_league,
+                "season": season,
+                "matches": total_matches,
+                "wins": wins,
+                "draws": draws,
+                "losses": losses,
+                "point": (wins * 3 + draws),
+            }
+        )
+
+    # show and return the result of the analysis
+
+    result = DataFrame(temp_result)
+
+    if show:
+        print(
+            "\n" + "=== First Half Team Performance Comparison === ",
+            end="",
+        )
         dataframe_as_table(dataframe=result)
 
     return result
