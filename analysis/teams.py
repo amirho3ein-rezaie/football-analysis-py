@@ -18,7 +18,7 @@ def team_win_draw_lose_compare(season: int) -> DataFrame:
     for team in teams:
         result["Wins"].append(team_info(team[0], season)["wins"])
         result["Draws"].append(team_info(team[0], season)["draws"])
-        result["Loses"].append(team_info(team[0], season)["loses"])
+        result["Losses"].append(team_info(team[0], season)["losses"])
         result["Team"].append(team[0])
     dataframe_result = DataFrame(result)
 
@@ -49,7 +49,9 @@ def average_stats(season: int, show: bool = True) -> DataFrame:
         league = dataframe.loc[dataframe["Home-Team"] == team[0], "League"].iloc[0]
 
         league_data = team_ranking(league=league, season=season, show=False)
-        team_data = (league_data.loc[league_data["Team"] == team[0]]).reset_index().iloc[0]
+        team_data = (
+            (league_data.loc[league_data["Team"] == team[0]]).reset_index().iloc[0]
+        )
 
         # calculate the stats
         goals_s = int(team_data["+/-"].split("-")[0])
