@@ -16,10 +16,10 @@ def team_win_draw_lose_compare(season: int) -> DataFrame:
     # data the data of teams
     result = {"Team": [], "Wins": [], "Draws": [], "Loses": []}
     for team in teams:
-        result["Wins"].append(team_info(team, season)["wins"])
-        result["Draws"].append(team_info(team, season)["draws"])
-        result["Loses"].append(team_info(team, season)["loses"])
-        result["Team"].append(team)
+        result["Wins"].append(team_info(team[0], season)["wins"])
+        result["Draws"].append(team_info(team[0], season)["draws"])
+        result["Loses"].append(team_info(team[0], season)["loses"])
+        result["Team"].append(team[0])
     dataframe_result = DataFrame(result)
 
     # show table result
@@ -46,16 +46,16 @@ def average_stats(season: int, show: bool = True) -> DataFrame:
     }
     for team in teams:
         # get the team's data
-        league = dataframe.loc[dataframe["Home-Team"] == team, "League"].iloc[0]
+        league = dataframe.loc[dataframe["Home-Team"] == team[0], "League"].iloc[0]
 
         league_data = team_ranking(league=league, season=season, show=False)
-        team_data = (league_data.loc[league_data["Team"] == team]).reset_index().iloc[0]
+        team_data = (league_data.loc[league_data["Team"] == team[0]]).reset_index().iloc[0]
 
         # calculate the stats
         goals_s = int(team_data["+/-"].split("-")[0])
         goals_c = int(team_data["+/-"].split("-")[1])
 
-        result_dict["Team(s)"].append(team)
+        result_dict["Team(s)"].append(team[0])
         result_dict["League(s)"].append(league)
         result_dict["Season(s)"].append(season)
 
@@ -83,21 +83,21 @@ def performance_compare(season: int, show: bool = True) -> DataFrame:
     temp_result = []
     for team in teams:
 
-        league = dataframe.loc[dataframe["Home-Team"] == team, "League"].iloc[0]
-        info = team_info(team, season)
+        league = dataframe.loc[dataframe["Home-Team"] == team[0], "League"].iloc[0]
+        info = team_info(team[0], season)
 
         clean_sheet_condition = (
             (dataframe["League"] == league)
             & (dataframe["Season"] == season)
             & (
-                ((dataframe["Home-Team"] == team) & (dataframe["Away-Goals"] == 0))
-                | ((dataframe["Away-Team"] == team) & (dataframe["Home-Goals"] == 0))
+                ((dataframe["Home-Team"] == team[0]) & (dataframe["Away-Goals"] == 0))
+                | ((dataframe["Away-Team"] == team[0]) & (dataframe["Home-Goals"] == 0))
             )
         )
 
         temp_result.append(
             {
-                "team": team,
+                "team": team[0],
                 "league": league,
                 "season": season,
                 "wins": info["wins"],
