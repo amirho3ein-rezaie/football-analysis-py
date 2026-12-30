@@ -101,13 +101,17 @@ def select_teams() -> list:
 
     while True:
         print(f"Selecting the team ({len(teams) + 1})")
-        team = select_team(select_league())
 
-        if team in teams:
-            print(f"{team} is already selected.")
+        league = select_league()
+        team = select_team(league=league)
+
+        team_data = [team, league]
+
+        if team_data in teams:
+            print(f"{team} is already selected." + "\n")
             continue
 
-        teams.append(team)
+        teams.append(team_data)
 
         print()
         if not ask_yes_no("Do you want to select another team ?"):
