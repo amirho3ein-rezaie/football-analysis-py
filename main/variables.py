@@ -70,7 +70,8 @@ SUB_ANALYSIS = [
         "First Half Results",  # Analyzes the number of home wins, draws, and away wins in the first half.
         "First Half Goal Distribution",  # Analyzes the frequency distribution of goals scored in the first half.
         "First Half Team Performance",  # Evaluates teams' performance based on their first-half results.
-        "First Half Goal Comparison",  # Compares the average number of first-half goals across leagues.
+        "First Half Goal Comparison (all seasons)",  # Compares the average number of first-half goals across leagues.
+        "First Half Goal Comparison (specific season)",  # Compares the average number of first-half goals across leagues.
     ],
 ]
 FUNC_LIST = [  # test list in dev will be full of functions
@@ -117,6 +118,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
         lambda: first_half.first_half_results(select_season(), select_league()),
         lambda: first_half.first_half_goal_frequency(select_season(), select_league()),
         lambda: first_half.first_half_performance_team(select_season()),
-        "First Half Goal Comparison",
+        "First Half Goal Comparison (all seasons)",
+        "First Half Goal Comparison (specific season)", 
     ],
 ]
