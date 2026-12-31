@@ -118,7 +118,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
         lambda: first_half.first_half_results(select_season(), select_league()),
         lambda: first_half.first_half_goal_frequency(select_season(), select_league()),
         lambda: first_half.first_half_performance_team(select_season()),
-        "First Half Goal Comparison (all seasons)",
-        "First Half Goal Comparison (specific season)", 
+        lambda: first_half.first_half_goal_compare_seasons(head=10),
+        lambda: first_half.first_half_goal_compare_season(select_season(), head=10),
     ],
 ]
