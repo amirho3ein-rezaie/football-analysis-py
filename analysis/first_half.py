@@ -131,3 +131,42 @@ def first_half_performance_team(season: int, show: bool = True) -> DataFrame:
         dataframe_as_table(dataframe=result)
 
     return result
+
+
+def first_half_goal_compare(season: int = 0, head: int = 0) -> DataFrame:
+    "Compares the average number of first-half goals across leagues."
+
+    dataframe = data.get_data()
+
+    # filter the data if need to
+    if season != 0:
+        dataframe = dataframe[dataframe["Season"] == season]
+
+    # start to analysis and get the main data and information
+    result = dataframe.groupby("League").aggregate(
+        average_home_fh_goal=("Home-FHG", "mean"),
+        average_away_fh_goal=("Away-FHG", "mean"),
+        average_total_fh_goal=("FH-Goals", "mean"),
+        total_fh_goal=("FH-Goals", "sum"),
+        home_fh_goal=("Home-FHG", "sum"),
+        away_fh_goal=("Away-FHG", "sum"),
+        max_total_fh_goals=("FH-Goals", "max"),
+        min_total_fh_goals=("FH-Goals", "min"),
+        std_total_fh_goals=("FH-Goals", "std"),
+    )
+
+    result["home_goal_percentage"] = (
+        result["home_fh_goal"] / result["total_fh_goal"] * 100
+    )
+    result["away_goal_percentage"] = (
+        result["away_fh_goal"] / result["total_fh_goal"] * 100
+    )
+
+    result = result.round(2)
+
+    # # use head to the result if need to
+    if head != 0:
+        result = result.head(n=head)
+
+    # return the result of analysis
+    return result
