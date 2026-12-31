@@ -134,7 +134,7 @@ def first_half_performance_team(season: int, show: bool = True) -> DataFrame:
 
 
 def first_half_goal_compare(season: int = 0, head: int = 0) -> DataFrame:
-    "Compares the average number of first-half goals across leagues."
+    "A general function for analysis the first half goal comparison."
 
     dataframe = data.get_data()
 
@@ -162,11 +162,44 @@ def first_half_goal_compare(season: int = 0, head: int = 0) -> DataFrame:
         result["away_fh_goal"] / result["total_fh_goal"] * 100
     )
 
-    result = result.round(2)
+    result = result.round(2).reset_index()
 
     # # use head to the result if need to
     if head != 0:
         result = result.head(n=head)
 
     # return the result of analysis
+    return result
+
+
+def first_half_goal_compare_seasons(head: int, show: bool = True) -> DataFrame:
+    "Anlsysis the first half goal comaprison in all seasons."
+
+    result = first_half_goal_compare(head=head)
+
+    if show:
+        print(
+            "\n" + "=== The first half goal comparison of leagues in all seasons ===",
+            end="",
+        )
+        dataframe_as_table(dataframe=result)
+
+    return result
+
+
+def first_half_goal_compare_season(
+    season: int, head: int, show: bool = True
+) -> DataFrame:
+    "Anlsysis the first half goal comaprison in all seasons."
+
+    result = first_half_goal_compare(head=head, season=season)
+
+    if show:
+        print(
+            "\n"
+            + f"=== The first half goal comparison of leagues in {season} season ===",
+            end="",
+        )
+        dataframe_as_table(dataframe=result)
+
     return result
