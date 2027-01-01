@@ -70,7 +70,7 @@ manipulation, descriptive statistics, and Python programming**.
     <tr>
       <td><strong>First-Half Analysis</strong></td>
       <td>Explore first-half results, goals, and team performance.</td>
-      <td align="center">🚧 Planned</td>
+      <td align="center">✅ Available</td>
     </tr>
     <tr>
       <td><strong>Data Visualization</strong></td>
@@ -242,6 +242,39 @@ the terminal menu.
     <tr>
       <td>Draw, Home and Away Prediction Accuracy</td>
       <td>Measures the accuracy of draw, home-win, and away-win predictions.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>8. First-Half Analysis</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Analysis</th>
+      <th align="left">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>First Half Results</td>
+      <td>Counts home wins, draws, and away wins in the first half.</td>
+    </tr>
+    <tr>
+      <td>First Half Goal Distribution</td>
+      <td>Analyzes the frequency distribution of first-half goals per match.</td>
+    </tr>
+    <tr>
+      <td>First Half Team Performance</td>
+      <td>Evaluates team performance based on first-half results.</td>
+    </tr>
+    <tr>
+      <td>First Half Goal Comparison (All Seasons)</td>
+      <td>Compares average first-half goals across leagues over all seasons.</td>
+    </tr>
+    <tr>
+      <td>First Half Goal Comparison (Specific Season)</td>
+      <td>Compares average first-half goals across leagues in a selected season.</td>
     </tr>
   </tbody>
 </table>
