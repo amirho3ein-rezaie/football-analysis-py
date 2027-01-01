@@ -70,8 +70,8 @@ SUB_ANALYSIS = [
         "First Half Results",  # Analyzes the number of home wins, draws, and away wins in the first half.
         "First Half Goal Distribution",  # Analyzes the frequency distribution of goals scored in the first half.
         "First Half Team Performance",  # Evaluates teams' performance based on their first-half results.
-        "First Half Goal Comparison (all seasons)",  # Compares the average number of first-half goals across leagues.
-        "First Half Goal Comparison (specific season)",  # Compares the average number of first-half goals across leagues.
+        "First Half Goal Comparison (all seasons)",  # Compares the average number of first-half goals across leagues in seasons.
+        "First Half Goal Comparison (specific season)",  # Compares the average number of first-half goals across leagues in one season.
     ],
 ]
 FUNC_LIST = [  # test list in dev will be full of functions
